@@ -7,14 +7,14 @@ SPDX-License-Identifier: AGPL-3.0-only
 # Journal Quota for OJS
 
 [![OJS 3.5.0-6](https://img.shields.io/badge/OJS-3.5.0--6-blue)](#compatibility)
-[![Release 1.0.0](https://img.shields.io/badge/release-1.0.0.1-blue)](https://github.com/SNatangelo/ojs-journal-quota/releases/tag/v1.0.0.1)
+[![Release 1.0.1.0](https://img.shields.io/badge/release-1.0.1.0-blue)](https://github.com/SNatangelo/ojs-journal-quota/releases/tag/v1.0.1.0)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-green)](LICENSE)
 
 Journal Quota is an open-source storage quota plugin for [Open Journal Systems (OJS)](https://pkp.sfu.ca/software/ojs/). It tracks disk usage **per journal** and enforces configurable storage limits across a shared, multi-journal OJS installation.
 
 It is intended for university libraries, scholarly publishing services, and other OJS hosting providers managing multiple journals on one installation. Site administrators can set default and journal-specific quotas, monitor usage, and configure warnings or upload restrictions. Journal managers can view their own usage and receive alerts before reaching a limit. Existing files remain accessible when a quota is exceeded.
 
-**Get started:** [Download v1.0.0.1](https://github.com/SNatangelo/ojs-journal-quota/releases/tag/v1.0.0.1) · [Illustrated user guide](https://github.com/SNatangelo/ojs-journal-quota/blob/main/docs/user-guide.md) · [Report an issue](https://github.com/SNatangelo/ojs-journal-quota/issues)
+**Get started:** [Download v1.0.1.0](https://github.com/SNatangelo/ojs-journal-quota/releases/tag/v1.0.1.0) · [Illustrated user guide](https://github.com/SNatangelo/ojs-journal-quota/blob/main/docs/user-guide.md) · [Report an issue](https://github.com/SNatangelo/ojs-journal-quota/issues)
 
 ## Features
 
@@ -23,7 +23,7 @@ It is intended for university libraries, scholarly publishing services, and othe
 - Accounting for submission files, issue files, publisher libraries and other private files; optional inclusion of public files and estimated database usage.
 - Configurable warning thresholds, storage tolerance, in-app notifications and email reminders.
 - Immediate accounting for supported file changes, periodic full reconciliation and database-backed reservations for concurrent uploads.
-- English and Italian interfaces.
+- English, Italian and Spanish interfaces; any other language shows the English text.
 
 ## Screenshots and user guide
 
@@ -45,11 +45,13 @@ Version **1.0.0** was developed for **OJS 3.5.0-6**. It is installed and functio
 
 Version **1.0.0.1** is a maintenance release prepared for the PKP Plugin Gallery's four-part versioning requirement. It incorporates the English server-log messages and documentation added since v1.0.0. The live deployment and development evidence above refer to v1.0.0; they do not establish that v1.0.0.1 has passed a fresh installation or upgrade test.
 
+Version **1.0.1.0** adds the Spanish translation and the English fallback for missing translations. It does not change quota behaviour or the database schema.
+
 Other OJS versions and database engines beyond MySQL/MariaDB have not yet been verified.
 
 ## Installation and quick start
 
-1. Download [journalQuota-1.0.0.1.tar.gz](https://github.com/SNatangelo/ojs-journal-quota/releases/download/v1.0.0.1/journalQuota-1.0.0.1.tar.gz), the installable release package, rather than GitHub's automatic **Source code** downloads.
+1. Download [journalQuota-1.0.1.0.tar.gz](https://github.com/SNatangelo/ojs-journal-quota/releases/download/v1.0.1.0/journalQuota-1.0.1.0.tar.gz), the installable release package, rather than GitHub's automatic **Source code** downloads.
 2. Install the archive through the OJS plugin management interface as a **site administrator**, then enable **Journal Quota**.
 3. Open the plugin's **Settings** to view the storage overview. Leave quotas at `0` (unlimited) while running an initial full scan and reviewing usage.
 4. Configure the default quota, warning threshold and enforcement mode. Select individual journals to override the defaults where needed.
@@ -143,9 +145,9 @@ The plugin does not introduce external API integrations, telemetry, or additiona
 
 ## Testing and known limitations
 
-The [automated OJS suite](https://github.com/SNatangelo/ojs-journal-quota/blob/main/tests/README.md) defines **128 checks** in its reference four-journal dataset: **101 CLI and 27 HTTP**. It covers file accounting, reservations, notifications, upload enforcement and access control. These are suite counts, not an execution report.
+The [automated OJS suite](https://github.com/SNatangelo/ojs-journal-quota/blob/main/tests/README.md) defines **140 checks** in its reference four-journal dataset: **113 CLI and 27 HTTP**. It covers file accounting, reservations, notifications, upload enforcement and access control. These are suite counts, not an execution report.
 
-The CI workflow checks PHP 8.4 syntax, Bash syntax and file headers, and runs isolated safety-guard regressions using mocks and synthetic configuration/snapshot fixtures. These checks do not start Docker or OJS or contact a journal. The full 128-check integration suite requires a separately prepared, explicitly marked disposable local OJS copy and is **not run by CI**.
+The CI workflow checks PHP 8.4 syntax, Bash syntax and file headers, and runs isolated safety-guard regressions using mocks and synthetic configuration/snapshot fixtures. These checks do not start Docker or OJS or contact a journal. The full 140-check integration suite requires a separately prepared, explicitly marked disposable local OJS copy and is **not run by CI**.
 
 - Database usage is an estimate; external filesystem changes are reconciled by full scans and may not appear immediately.
 - Concurrency checks exercise simultaneous reservation requests, not complete simultaneous HTTP uploads.

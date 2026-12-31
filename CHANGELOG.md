@@ -6,6 +6,14 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 # Changelog
 
+## 1.0.1.0 — 2027-01-01
+
+- Add a complete Spanish translation, including the alert email.
+- Show the English text when the plugin has no translation for the current language. OJS otherwise prints the raw `##plugins.generic.journalQuota…##` keys.
+- Send the default alert email in the journal's primary language when that translation was added after the plugin was installed. Email templates customised by the journal are still used as they are.
+- Add integration tests for translation completeness, the English fallback and the alert email language.
+- No quota behaviour or schema changes.
+
 ## 1.0.0.1 — Maintenance release
 
 - Adopt four-part PKP plugin version numbering.

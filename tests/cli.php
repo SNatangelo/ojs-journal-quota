@@ -163,6 +163,7 @@ class JqTests extends CommandLineTool
     {
         $groups = [
             'schema' => ['Tabelle del plugin', fn () => $this->testSchema()],
+            'lingue' => ['Traduzioni, ripiego sull\'inglese e lingua dell\'email', fn () => $this->testLocales()],
             'misura' => ['Misura confrontata con il disco', fn () => $this->testMeasureVsDisk()],
             'file' => ['File delle submission: caricamento, copia, revisione, cancellazione', fn () => $this->testSubmissionFiles()],
             'scansioni' => ['Misure in parallelo con file che cambiano', fn () => $this->testScanRace()],
@@ -294,7 +295,59 @@ class JqTests extends CommandLineTool
         $this->ok(Schema::hasTable(QuotaLedger::TABLE), 'esiste la tabella dei file (journal_quota_files)');
         $this->ok(Schema::hasTable(QuotaSchemaMigration::RESERVATIONS), 'esiste la tabella delle prenotazioni');
         $this->eq(QuotaLedger::SCHEMA_VERSION, (int) $this->p->getSetting(Application::SITE_CONTEXT_ID, 'schemaVersion'), 'versione dello schema registrata');
-        $this->eq('1.0.0.1', (string) simplexml_load_file(dirname((new ReflectionClass($this->p))->getFileName()) . '/version.xml')->release, 'version.xml è 1.0.0.1');
+        $this->eq('1.0.1.0', (string) simplexml_load_file(dirname((new ReflectionClass($this->p))->getFileName()) . '/version.xml')->release, 'version.xml è 1.0.1.0');
+    }
+
+    private function testLocales(): void
+    {
+        $dir = dirname((new ReflectionClass($this->p))->getFileName()) . '/locale';
+        // key => sorted placeholders of its text
+        $read = function (string $file): array {
+            preg_match_all('/^msgid "([^"]+)"\R+msgstr "((?:[^"\\\\]|\\\\.)+)"/m', (string) file_get_contents($file), $found, PREG_SET_ORDER);
+            $texts = [];
+            foreach ($found as [, $key, $text]) {
+                preg_match_all('/\{\$\w+\}/', $text, $names);
+                sort($names[0]);
+                $texts[$key] = $names[0];
+            }
+            ksort($texts);
+            return $texts;
+        };
+        foreach (['locale.po', 'emails.po'] as $file) {
+            $english = $read("{$dir}/en/{$file}");
+            $this->ok(count($english) > 1, "{$file}: testi inglesi letti");
+            foreach (['es', 'it'] as $locale) {
+                $this->eq($english, $read("{$dir}/{$locale}/{$file}"), "{$file}: stesse chiavi e variabili in {$locale}");
+            }
+        }
+
+        $title = 'plugins.generic.journalQuota.page.title';
+        $this->eq('Espacio en disco', __($title, [], 'es'), 'testo spagnolo usato quando esiste');
+        $this->eq(__($title, [], 'en'), __($title, [], 'fr'), 'lingua senza traduzione: testo inglese');
+        $limit = 'plugins.generic.journalQuota.page.quota';
+        $this->eq(__($limit, ['limit' => '5 MB'], 'en'), __($limit, ['limit' => '5 MB'], 'fr'), 'le variabili valgono anche nel testo di ripiego');
+        $other = 'plugins.generic.jqTestOther.title';
+        $this->eq("##{$other}##", __($other, [], 'fr'), 'i testi degli altri plugin non vengono toccati');
+        $missing = 'plugins.generic.journalQuota.jqTestMissing';
+        $this->eq("##{$missing}##", __($missing, [], 'fr'), 'chiave inesistente anche in inglese: nessun ciclo');
+
+        // Alert email of a journal in Spanish, with the default template
+        $id = $this->alertCtx;
+        $this->clearAlertState($id);
+        $this->setSettings($id, ['quotaMb' => 100, 'tolerancePct' => 10, 'warnPct' => 80, 'mode' => 'grace', 'notifyWarn' => true]);
+        $context = clone $this->ctx($id);
+        $context->setData('primaryLocale', 'es');
+        $this->fakeUsage($id, 85 * MB);
+        $this->flushSent();
+        $this->svc()->check($context, false);
+        $subjects = [];
+        foreach (Mail::mailer()->getSymfonyTransport()->messages() as $message) {
+            $subjects[] = $message->getOriginalMessage()->getSubject();
+        }
+        $this->ok($subjects && !array_filter($subjects, fn ($s) => !str_contains($s, 'espacio en disco al 85')),
+            'email di avviso in spagnolo per una rivista in spagnolo', json_encode($subjects));
+        $this->clearAlertState($id);
+        $this->flushSent();
     }
 
     private function testMeasureVsDisk(): void

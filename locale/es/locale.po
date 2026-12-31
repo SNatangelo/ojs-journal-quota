@@ -1,0 +1,290 @@
+# locale/es/locale.po
+# Copyright (C) 2026 Stefano Natangelo
+# SPDX-License-Identifier: AGPL-3.0-only
+
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+"Language: es\n"
+
+msgid "plugins.generic.journalQuota.displayName"
+msgstr "Cuota de disco de las revistas"
+
+msgid "plugins.generic.journalQuota.description"
+msgstr "Permite al administrador del sitio limitar el espacio en disco que puede usar cada revista, avisar a sus gestores y cerrar los nuevos envíos y las subidas de archivos cuando se supera el límite."
+
+msgid "plugins.generic.journalQuota.menu"
+msgstr "Espacio en disco"
+
+msgid "plugins.generic.journalQuota.task"
+msgstr "Control de la cuota de disco de las revistas"
+
+msgid "plugins.generic.journalQuota.notification"
+msgstr "Esta revista usa {$used} de los {$quota} de espacio en disco disponibles ({$percent}%)."
+
+msgid "plugins.generic.journalQuota.level.ok"
+msgstr "El uso del disco está dentro del límite."
+
+msgid "plugins.generic.journalQuota.level.warn"
+msgstr "La revista se está acercando a su cuota de disco de {$quota}. Por encima de {$blockLimit} se cerrarán los nuevos envíos y las subidas de archivos."
+
+msgid "plugins.generic.journalQuota.level.quota"
+msgstr "La revista ha superado su cuota de disco de {$quota}. Por encima de {$blockLimit} se cerrarán los nuevos envíos y las subidas de archivos: libere espacio o póngase en contacto con el administrador del sitio."
+
+msgid "plugins.generic.journalQuota.level.blocked"
+msgstr "Los nuevos envíos y las subidas de archivos están cerrados porque la revista ha superado su límite de disco ({$blockLimit}). Los archivos se pueden seguir leyendo, descargando y eliminando. Para reabrirlos, descargue los archivos de trabajo que quiera conservar y elimínelos de OJS, o póngase en contacto con el administrador del sitio."
+
+msgid "plugins.generic.journalQuota.submissionsClosed"
+msgstr "Esta revista no acepta nuevos envíos en este momento."
+
+msgid "plugins.generic.journalQuota.part.articles"
+msgstr "Archivos de los envíos"
+
+msgid "plugins.generic.journalQuota.part.issues"
+msgstr "Archivos de los números"
+
+msgid "plugins.generic.journalQuota.part.library"
+msgstr "Biblioteca editorial"
+
+msgid "plugins.generic.journalQuota.part.other"
+msgstr "Otros archivos privados"
+
+msgid "plugins.generic.journalQuota.part.public"
+msgstr "Archivos públicos (imágenes, portadas, hojas de estilo)"
+
+msgid "plugins.generic.journalQuota.deletedSubmission"
+msgstr "Envío eliminado (archivos aún en el disco)"
+
+msgid "plugins.generic.journalQuota.page.title"
+msgstr "Espacio en disco"
+
+msgid "plugins.generic.journalQuota.page.used"
+msgstr "{$used} usados de {$quota} ({$percent}%)"
+
+msgid "plugins.generic.journalQuota.page.noLimit"
+msgstr "{$used} usados. No se ha fijado ningún límite para esta revista."
+
+msgid "plugins.generic.journalQuota.page.warnAt"
+msgstr "Aviso al llegar a {$limit} ({$percent}% de la cuota)"
+
+msgid "plugins.generic.journalQuota.page.quota"
+msgstr "Cuota: {$limit}"
+
+msgid "plugins.generic.journalQuota.page.blockAt"
+msgstr "Los nuevos envíos se cierran por encima de {$limit}"
+
+msgid "plugins.generic.journalQuota.page.computedAt"
+msgstr "Último análisis completo del disco: {$date}. Las subidas y eliminaciones se cuentan de inmediato."
+
+msgid "plugins.generic.journalQuota.page.refresh"
+msgstr "Medir de nuevo"
+
+msgid "plugins.generic.journalQuota.page.breakdown"
+msgstr "En qué se usa el espacio"
+
+msgid "plugins.generic.journalQuota.page.notCounted"
+msgstr "no se cuenta"
+
+msgid "plugins.generic.journalQuota.page.top"
+msgstr "Envíos que más ocupan"
+
+msgid "plugins.generic.journalQuota.page.help"
+msgstr "Para liberar espacio, descargue los archivos de trabajo que quiera conservar (revisiones antiguas, archivos de revisión, borradores de corrección), por ejemplo de los envíos publicados o terminados de la lista anterior, y después elimínelos de OJS. Los archivos finales de los artículos publicados deben permanecer. También puede pedir más espacio al administrador del sitio. Las copias de preservación (PKP PN) no se cuentan."
+
+msgid "plugins.generic.journalQuota.settings.quotaMb"
+msgstr "Cuota (MB, 0 = sin límite)"
+
+msgid "plugins.generic.journalQuota.settings.warnPct"
+msgstr "Umbral de aviso (% de la cuota)"
+
+msgid "plugins.generic.journalQuota.settings.tolerancePct"
+msgstr "Tolerancia (% por encima de la cuota)"
+
+msgid "plugins.generic.journalQuota.settings.mode"
+msgstr "Al alcanzar la cuota"
+
+msgid "plugins.generic.journalQuota.settings.mode.grace"
+msgstr "Avisar y cerrar al superar la tolerancia"
+
+msgid "plugins.generic.journalQuota.settings.mode.block"
+msgstr "Cerrar envíos y subidas de inmediato"
+
+msgid "plugins.generic.journalQuota.settings.reminderDays"
+msgstr "Repetir el correo cada (días, 0 = nunca)"
+
+msgid "plugins.generic.journalQuota.settings.notify"
+msgstr "Enviar un correo a los gestores de la revista:"
+
+msgid "plugins.generic.journalQuota.settings.notifyWarn"
+msgstr "al llegar al umbral de aviso"
+
+msgid "plugins.generic.journalQuota.settings.notifyQuota"
+msgstr "al llegar a la cuota"
+
+msgid "plugins.generic.journalQuota.settings.notifyTolerance"
+msgstr "al cerrarse los envíos"
+
+msgid "plugins.generic.journalQuota.settings.countPublic"
+msgstr "los archivos públicos (imágenes, portadas)"
+
+msgid "plugins.generic.journalQuota.email.name"
+msgstr "Aviso de cuota de disco"
+
+msgid "plugins.generic.journalQuota.email.description"
+msgstr "Se envía automáticamente a los gestores de la revista cuando el uso del disco supera el umbral de aviso, la cuota o la tolerancia."
+
+msgid "plugins.generic.journalQuota.variable.used"
+msgstr "Espacio en disco usado por la revista"
+
+msgid "plugins.generic.journalQuota.variable.limit"
+msgstr "Cuota de disco de la revista"
+
+msgid "plugins.generic.journalQuota.variable.percent"
+msgstr "Porcentaje usado de la cuota"
+
+msgid "plugins.generic.journalQuota.variable.message"
+msgstr "Explicación del nivel actual y de su efecto en los envíos"
+
+msgid "plugins.generic.journalQuota.variable.url"
+msgstr "Enlace a la página Espacio en disco de la revista"
+
+msgid "plugins.generic.journalQuota.settings.defaults.description"
+msgstr "Estos valores se aplican a todas las revistas sin una cuota propia, incluidas las que se creen más adelante."
+
+msgid "plugins.generic.journalQuota.page.notMeasured"
+msgstr "Aún sin medir: el uso se medirá en menos de una hora."
+
+msgid "plugins.generic.journalQuota.settings.scanHours"
+msgstr "Análisis completo del disco cada (horas)"
+
+msgid "plugins.generic.journalQuota.settings.scanHours.description"
+msgstr "El análisis completo vuelve a contar todos los archivos y corrige cualquier diferencia en el recuento continuo (por ejemplo, archivos añadidos o eliminados por FTP). Valor predeterminado: 24."
+
+msgid "plugins.generic.journalQuota.part.database"
+msgstr "Base de datos (estimación)"
+
+msgid "plugins.generic.journalQuota.settings.countDatabase"
+msgstr "la parte de la base de datos que corresponde a la revista (estimación, actualizada con la medición completa)"
+
+msgid "plugins.generic.journalQuota.page.dbTables"
+msgstr "Tablas que más ocupan"
+
+msgid "plugins.generic.journalQuota.overview.title"
+msgstr "Espacio en disco de las revistas"
+
+msgid "plugins.generic.journalQuota.overview.description"
+msgstr "Espacio usado por cada revista, con cuotas, avisos y valores predeterminados."
+
+msgid "plugins.generic.journalQuota.overview.link"
+msgstr "Gestionar el espacio de las revistas"
+
+msgid "plugins.generic.journalQuota.overview.select"
+msgstr "Revista:"
+
+msgid "plugins.generic.journalQuota.overview.of"
+msgstr "de {$quota}"
+
+msgid "plugins.generic.journalQuota.overview.blocked"
+msgstr "cerrada"
+
+msgid "plugins.generic.journalQuota.overview.open"
+msgstr "Abrir la página de espacio de la revista"
+
+msgid "plugins.generic.journalQuota.overview.show"
+msgstr "Abrir"
+
+msgid "plugins.generic.journalQuota.upload.blocked"
+msgstr "El archivo no se ha subido: {$journal} ha superado su límite de disco ({$limit}). Descargue los archivos de trabajo que quiera conservar y elimínelos de OJS (consulte la página Espacio en disco), o póngase en contacto con el administrador del sitio."
+
+msgid "plugins.generic.journalQuota.upload.tooLarge"
+msgstr "El archivo no se ha subido: con este archivo ({$size}), {$journal} superaría su límite de disco ({$limit}); solo quedan {$free}. Descargue los archivos de trabajo que quiera conservar y elimínelos de OJS (consulte la página Espacio en disco), o póngase en contacto con el administrador del sitio."
+
+msgid "plugins.generic.journalQuota.overview.defaults"
+msgstr "Valores predeterminados para todas las revistas"
+
+msgid "plugins.generic.journalQuota.overview.noLimit"
+msgstr "sin límite"
+
+msgid "plugins.generic.journalQuota.overview.warning"
+msgstr "aviso"
+
+msgid "plugins.generic.journalQuota.overview.saved"
+msgstr "Configuración guardada."
+
+msgid "plugins.generic.journalQuota.overview.space"
+msgstr "Espacio de {$journal}"
+
+msgid "plugins.generic.journalQuota.overview.limits"
+msgstr "Límites"
+
+msgid "plugins.generic.journalQuota.overview.useDefaults"
+msgstr "Usar los valores predeterminados"
+
+msgid "plugins.generic.journalQuota.overview.useCustom"
+msgstr "Valores propios para esta revista"
+
+msgid "plugins.generic.journalQuota.overview.usedBy"
+msgstr "Los usan actualmente: {$journals}."
+
+msgid "plugins.generic.journalQuota.overview.usedByNone"
+msgstr "Todas las revistas tienen actualmente valores propios."
+
+msgid "plugins.generic.journalQuota.overview.scan"
+msgstr "Medición del disco"
+
+msgid "plugins.generic.journalQuota.overview.intro"
+msgstr "Elija una revista en el menú (o haga clic en su nombre) para ver los detalles y cambiar sus límites; la última opción del menú abre los valores predeterminados."
+
+msgid "plugins.generic.journalQuota.overview.summary"
+msgstr "{$quota}, aviso al {$warn}%, {$mode}"
+
+msgid "plugins.generic.journalQuota.overview.summary.noLimit"
+msgstr "Sin límite de espacio"
+
+msgid "plugins.generic.journalQuota.overview.summary.block"
+msgstr "envíos y subidas cerrados al llegar a la cuota"
+
+msgid "plugins.generic.journalQuota.overview.summary.grace"
+msgstr "cierre al superar el {$tolerance}% de tolerancia"
+
+msgid "plugins.generic.journalQuota.settings.more"
+msgstr "Correos y qué se cuenta"
+
+msgid "plugins.generic.journalQuota.settings.counted"
+msgstr "La cuota también incluye:"
+
+msgid "plugins.generic.journalQuota.overview.all"
+msgstr "Todas las revistas (resumen)"
+
+msgid "plugins.generic.journalQuota.overview.site"
+msgstr "Espacio total"
+
+msgid "plugins.generic.journalQuota.overview.siteOf"
+msgstr "usados por {$number} revistas (archivos y base de datos, incluidas las partes que algunas revistas no cuentan en su cuota)"
+
+msgid "plugins.generic.journalQuota.overview.status"
+msgstr "Estado de las revistas"
+
+msgid "plugins.generic.journalQuota.overview.state.blocked"
+msgstr "cerrada (por encima del límite)"
+
+msgid "plugins.generic.journalQuota.overview.state.warning"
+msgstr "aviso"
+
+msgid "plugins.generic.journalQuota.overview.state.ok"
+msgstr "dentro del límite"
+
+msgid "plugins.generic.journalQuota.overview.state.noLimit"
+msgstr "sin límite"
+
+msgid "plugins.generic.journalQuota.overview.byJournal"
+msgstr "Espacio por revista"
+
+msgid "plugins.generic.journalQuota.overview.problem"
+msgstr "Atención: el {$date} el plugin tuvo un problema. Las revistas siguieron funcionando, pero en ese momento es posible que no se comprobara el espacio en disco o que un aviso se enviara dos veces. Si el mensaje se repite, revise el registro de PHP y los permisos de la carpeta files_dir/journalQuota. Este aviso desaparece tras 7 días sin problemas."
+
+msgid "plugins.generic.journalQuota.upload.busy"
+msgstr "Hay demasiadas subidas a la vez en {$journal}: el archivo no se ha subido. Vuelva a intentarlo en unos segundos."

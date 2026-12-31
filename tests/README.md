@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 This suite exercises Journal Quota inside a real **OJS 3.5.0-6** Docker installation, using MariaDB/InnoDB and HTTP requests. It automates many of the scenarios in the [testing and validation notes](../docs/testing.md).
 
-The reference dataset has four journals and defines **128 checks: 101 CLI and 27 HTTP**. The CLI count varies with the number of journals. These are suite counts, not an attached execution report.
+The reference dataset has four journals and defines **140 checks: 113 CLI and 27 HTTP**. The CLI count varies with the number of journals. These are suite counts, not an attached execution report.
 
 ## Requirements
 
@@ -19,6 +19,7 @@ The reference dataset has four journals and defines **128 checks: 101 CLI and 27
 - OJS at `/var/www/html`, publishing **only `127.0.0.1:8080` to container port `80`**. The `db` service must have the `db` network alias and no published host ports.
 - Explicit disposable-fixture markers in the host environment, OJS container environment and both containers' labels, as described below.
 - OJS database configuration using `mysql` or `mysqli`, host `db`, database `ojs` and the local-only username/password `ojs` / `ojs`; the port must be `3306` or left at its default.
+- A single language enabled for the site (not the journals): with several, OJS adds the language to site URLs and the HTTP checks see redirects.
 - OJS base URLs using the approved local origin; journal-specific base URLs may append a path. External base URLs are refused before OJS is bootstrapped.
 - The local `import-locale.ps1` file contains `AdminPassword = '...'`; the HTTP runner reads it at runtime. This file and the password are not included.
 - OJS email configuration `[email] default = log`. This is checked before OJS bootstrap and again by the runner.
@@ -87,7 +88,7 @@ The runner uses this repository as the plugin source. Set `JQ_PLUGIN_DIR` explic
 | `bash tests/run.sh http` | HTTP checks only |
 | `bash tests/run.sh cli avvisi` | One CLI group |
 
-CLI groups: `schema`, `misura`, `file`, `scansioni`, `registro`, `cartelle`, `prenotazioni`, `concorrenza`, `avvisi`, `blocco`, `problemi`.
+CLI groups: `schema`, `lingue`, `misura`, `file`, `scansioni`, `registro`, `cartelle`, `prenotazioni`, `concorrenza`, `avvisi`, `blocco`, `problemi`.
 
 A successful integration run reports `RISULTATO: tutti i test superati` and exits with status 0. Failed assertions produce a nonzero exit status. PHP diagnostics use a unique `journalQuota-tests.XXXXXXXX.log` file under `$TMPDIR` (or `/tmp` when unset); the runner reports its path when integration assertions fail.
 
@@ -95,7 +96,7 @@ Invoke tests through `run.sh`. Direct HTTP/CLI entry points require an active ru
 
 ## Safety-only regressions
 
-These checks are separate from the 128 OJS integration assertions:
+These checks are separate from the 140 OJS integration assertions:
 
 ```bash
 bash tests/safety-test.sh
@@ -152,4 +153,4 @@ These are automation boundaries, not a statement that the plugin is undeployed: 
 
 ## Continuous integration
 
-GitHub Actions runs PHP 8.4 syntax checks, Bash syntax checks, copyright/SPDX-header checks and the safety-only Bash/PHP regressions. It does **not** provision OJS or execute the 128 local OJS integration checks. A green workflow therefore does not establish that the full integration suite has passed.
+GitHub Actions runs PHP 8.4 syntax checks, Bash syntax checks, copyright/SPDX-header checks and the safety-only Bash/PHP regressions. It does **not** provision OJS or execute the 140 local OJS integration checks. A green workflow therefore does not establish that the full integration suite has passed.

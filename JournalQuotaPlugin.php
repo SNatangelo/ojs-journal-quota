@@ -86,6 +86,8 @@ class JournalQuotaPlugin extends GenericPlugin implements HasTaskScheduler
         if (!parent::register($category, $path, $mainContextId)) {
             return false;
         }
+        // Also when disabled: the plugin list shows the name and description
+        Hook::add('Locale::translate', $this->fallbackToEnglish(...));
         if ($this->getEnabled()) {
             Hook::add('Dispatcher::dispatch', $this->refuseUploads(...));
             Hook::add('LoadHandler', $this->loadHandler(...));
@@ -130,6 +132,22 @@ class JournalQuotaPlugin extends GenericPlugin implements HasTaskScheduler
     public function isSitePlugin(): bool
     {
         return true;
+    }
+
+    /**
+     * OJS shows ##key## when a text is missing in the current language:
+     * this plugin's own texts fall back to English.
+     *
+     * @param array $args [&$value, $key, $params, $number, $locale, $localeBundle]
+     */
+    public function fallbackToEnglish(string $hookName, array $args): bool
+    {
+        [, $key, $params, , $locale] = $args;
+        if ($locale === 'en' || !preg_match('/^(plugins\.generic|emails)\.journalQuota\./', $key)) {
+            return Hook::CONTINUE;
+        }
+        $args[0] = __($key, $params, 'en');
+        return Hook::ABORT;
     }
 
     public function getDisplayName(): string
