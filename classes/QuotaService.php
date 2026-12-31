@@ -795,8 +795,13 @@ class QuotaService
         $locale = $this->locale($context);
         $template = Repo::emailTemplate()->getByKey($context->getId(), QuotaNotify::getEmailTemplateKey());
         // If the template is not installed (plugin copied via FTP), use default text.
-        $subject = $template?->getLocalizedData('subject', $locale) ?: __('emails.journalQuota.subject', [], $locale);
-        $body = $template?->getLocalizedData('body', $locale) ?: __('emails.journalQuota.body', [], $locale);
+        // A default template may lack this language when its translation was
+        // added after installation: use the plugin's own text, not another language.
+        $text = fn (string $field): string => $template?->getData($field, $locale)
+            ?: ($template?->getId() ? $template->getLocalizedData($field, $locale) : null)
+            ?: __("emails.journalQuota.{$field}", [], $locale);
+        $subject = $text('subject');
+        $body = $text('body');
 
         $variables = $this->emailVariables($context, $status, $locale);
         if (!$this->listening) {

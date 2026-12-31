@@ -12,7 +12,7 @@ Journal Quota **1.0.0** was developed for **OJS 3.5.0-6**. It is installed and f
 
 | Evidence | Scope | Where to find it |
 |---|---|---|
-| Automated OJS integration and HTTP regression suite | **128 checks** in the reference four-journal dataset: 101 CLI and 27 HTTP | [Test runner and setup](https://github.com/SNatangelo/ojs-journal-quota/blob/main/tests/README.md) |
+| Automated OJS integration and HTTP regression suite | **140 checks** in the reference four-journal dataset: 113 CLI and 27 HTTP | [Test runner and setup](https://github.com/SNatangelo/ojs-journal-quota/blob/main/tests/README.md) |
 | Test-target safety regressions | Simulated Docker/HTTP identities and synthetic PHP configuration fixtures; no OJS bootstrap, live database or network traffic | [Safety-only checks](https://github.com/SNatangelo/ojs-journal-quota/blob/main/tests/README.md#safety-only-regressions) |
 | Development test record | **64 documented checks** across functional behavior, file accounting, access control, concurrency, notifications and resilience | [Historical test log](https://github.com/SNatangelo/ojs-journal-quota/blob/17a489f23d43c40cee469211acb8578aba6ab2c2/docs/development-testing.md) |
 | Continuous integration | PHP 8.4 syntax, Bash syntax, source-header checks and safety-only Bash/PHP regressions | [GitHub Actions workflow](https://github.com/SNatangelo/ojs-journal-quota/blob/main/.github/workflows/php-lint.yml) |
@@ -36,7 +36,7 @@ HTTP requests are restricted to the fixed loopback origin on port 8080, with pro
 
 The runner does not start containers or choose a fallback Compose directory. Test helpers require an active per-run authorization and a valid initial snapshot, with initialization exceptions for the mail-driver and snapshot commands. A temporary-directory lock prevents concurrent runners; failures can retain recovery state for inspection.
 
-`tests/safety-test.sh` uses mock commands and `tests/preflight-test.php` uses synthetic configuration fixtures. Their results validate rejection behavior independently of OJS. They do not establish that a live Docker/OJS setup has passed preflight or that the 128 integration assertions passed.
+`tests/safety-test.sh` uses mock commands and `tests/preflight-test.php` uses synthetic configuration fixtures. Their results validate rejection behavior independently of OJS. They do not establish that a live Docker/OJS setup has passed preflight or that the 140 integration assertions passed.
 
 ## Environment and limits
 
@@ -47,6 +47,10 @@ The runner does not start containers or choose a fallback Compose directory. Tes
 - Compatibility with OJS versions other than 3.5.0-6 and databases other than MySQL/MariaDB is not yet verified.
 
 See the [test README](https://github.com/SNatangelo/ojs-journal-quota/blob/main/tests/README.md) for fixture markers, a Compose configuration fragment and run commands. Test scripts are excluded from the installable release package; v1.0.0 was the initial public release.
+
+## Release 1.0.1.0
+
+Adds the `lingue` CLI group: every translation has the same keys and placeholders as the English one, missing languages fall back to English, and the default alert email uses the journal's primary language.
 
 ## Maintenance release 1.0.0.1
 

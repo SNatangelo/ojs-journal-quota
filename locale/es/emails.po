@@ -1,0 +1,17 @@
+# locale/es/emails.po
+# Copyright (C) 2026 Stefano Natangelo
+# SPDX-License-Identifier: AGPL-3.0-only
+
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+"Language: es\n"
+
+msgid "emails.journalQuota.subject"
+msgstr "{$contextName}: espacio en disco al {$quotaPercent}%"
+
+msgid "emails.journalQuota.body"
+msgstr "<p>Hola, {$recipientName}:</p><p>{$contextName} usa {$quotaUsed} de su cuota de disco de {$quotaLimit} ({$quotaPercent}%).</p><p>{$quotaMessage}</p><p>Puede ver en qué se usa el espacio, y los envíos que más ocupan, en la página <a href=\"{$quotaUrl}\">Espacio en disco</a>.</p>"
